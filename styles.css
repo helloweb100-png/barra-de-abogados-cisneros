@@ -635,3 +635,38 @@ html:not(.js) .ac__p { grid-template-rows: 1fr; }
   .cargador__linea { width: 22vw; }
   .tilt, .cedula__in { transform: none !important; }
 }
+
+/* ==========================================================================
+   Añadidos del 1-dic-2026 (cambios pedidos por el cliente)
+   · Sección Temis (imagen de su tarjeta) · triaje con 11 opciones
+   ========================================================================== */
+.temis { background: radial-gradient(70% 55% at 50% 58%, rgba(212,168,67,.11), transparent 70%), var(--noche); }
+.temis__cab { text-align: center; margin-bottom: 36px; }
+.temis__cab .eyebrow { justify-content: center; }
+.temis__cab .eyebrow::after { content: ""; width: 34px; height: 1px; background: var(--oro); flex: none; }
+.temis__cab h2 { max-width: 20ch; margin-inline: auto; }
+.temis__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; align-items: center; }
+.temis__fig { grid-column: 1 / -1; grid-row: 1; position: relative; justify-self: center; width: min(78vw, 360px); margin: 0; }
+.temis__halo { position: absolute; inset: 6% -14% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(242,213,138,.2), rgba(212,168,67,.07) 55%, transparent 76%); filter: blur(6px); }
+.temis__fig img { position: relative; width: 100%; filter: drop-shadow(0 18px 38px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(212,168,67,.22)); }
+.temis__lista { display: grid; }
+.temis__lista li { position: relative; padding: 13px 0 13px 22px; font-family: var(--f-cinzel); font-weight: 500; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto); border-bottom: 1px solid rgba(212,168,67,.22); }
+.temis__lista li:last-child { border-bottom: 0; }
+.temis__lista li::before { content: ""; position: absolute; left: 4px; top: 50%; translate: 0 -50%; border-left: 9px solid var(--oro); border-block: 5.5px solid transparent; }
+.temis__cta { display: flex; justify-content: center; margin-top: 40px; }
+@keyframes temisFlota { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: no-preference) { .temis__fig img { animation: temisFlota 7s ease-in-out infinite; } }
+@media (min-width: 640px) {
+  .opciones:not(.opciones--3) button:last-child:nth-child(3n+2) { grid-column: span 2; }
+  .temis__lista li { font-size: .84rem; letter-spacing: .12em; padding-left: 26px; }
+}
+@media (min-width: 900px) {
+  .temis__grid { grid-template-columns: 1fr minmax(320px, 440px) 1fr; gap: 40px; }
+  .temis__fig { grid-column: 2; width: 100%; }
+  .temis__lista { width: min(100%, 300px); }
+  .temis__lista li { font-size: 1rem; padding-block: 16px; }
+  .temis__lista--i { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
+  .temis__lista--i li { padding-left: 0; padding-right: 26px; }
+  .temis__lista--i li::before { left: auto; right: 4px; }
+  .temis__lista--d { grid-column: 3; grid-row: 1; justify-self: start; }
+}
